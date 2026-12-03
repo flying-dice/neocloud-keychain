@@ -1,0 +1,2 @@
+:root { --f7-theme-color: #5742ce; }
+@media (prefers-color-scheme: dark) { :root { --f7-theme-color: #a69aff; } }

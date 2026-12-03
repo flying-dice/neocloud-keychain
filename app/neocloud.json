@@ -1,8 +1,9 @@
 {
-  "app": "starter",
-  "name": "NeoCloud starter",
-  "version": "0.0.0-dev",
-  "description": "A minimal NeoCloud HTTP application.",
+  "app": "keychain",
+  "name": "Keychain",
+  "version": "0.1.0-preview.1",
+  "description": "Host credential interface. A credential adapter and owner authorization are required.",
   "entry": "main.luau",
-  "apis": ["neocloud:http"]
+  "apis": ["neocloud:http"],
+  "resource_allowlist": ["kv://apps/registry"]
 }
