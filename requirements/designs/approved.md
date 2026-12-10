@@ -6,7 +6,20 @@ Approved in [NEOC-580](https://flying-dice.atlassian.net/browse/NEOC-580) agains
 
 Source requirements were transferred from the [NeoC Keychain vault](https://github.com/flying-dice/neoc/tree/ff2d6793/apps/keychain/requirements). The archived VOS design remains for requirements traceability. The approved OS 27 pictures govern the port.
 
-## Port verification
+## Fleet UIKit port
+
+The Fleet window follows the approved three-pane iPad layout and compact All Items screen, with a Library toolbar button at compact and intermediate widths. The credential access status occupies the iPad detail pane and appears below the All Items heading on iPhone. The purple key glyph, pane backgrounds and toolbar position carry over to the unavailable state. Item counts, sample rows, search, add, reveal and delete require an authorized host credential adapter.
+
+Fleet verification follows the [NeoCloud availability story](../stories/014-check-keychain-availability.md).
+
+These WebKit captures show the credential availability reported by the installed app on a disposable NeoCloud node at revision `daa6c041ddb5b803`.
+
+| Appearance | iPad | iPhone |
+| --- | --- | --- |
+| Light | [Three-pane view](images/keychain-fleet-ipad-light.png) | [All Items](images/keychain-fleet-iphone-light.png) |
+| Dark | [Three-pane view](images/keychain-fleet-ipad-dark.png) | [All Items](images/keychain-fleet-iphone-dark.png) |
+
+## Original Framework7 port verification
 
 The package was deployed from its release-format archive to an isolated NeoCloud node. Chromium exercised the Framework7 9.4.0 window at 402 × 874 (3×) and 1032 × 1376 (2×), matching the original PNG dimensions.
 

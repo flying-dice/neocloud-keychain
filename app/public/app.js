@@ -1,51 +1,70 @@
-import { app, api, barButton, drawDrawer, escape, icon, paneBar } from './common.js';
+import './uikit.js';
 
-const workspace = document.querySelector('#workspace');
-let capability;
-let statusError = '';
-const library = `<div class="side-inner"><h1 class="draw-title">Keychain</h1>
-  <div class="list admin-list"><ul><li><div class="item-content nav-choice" aria-current="page">
-  <div class="item-media">${icon('key')}</div><div class="item-inner"><span class="item-title">All Items</span></div>
-  </div></li></ul></div>
-</div>`;
+const workspace = document.querySelector('[data-testid="workspace"]');
+const library = document.querySelector('#library-pane');
+const items = document.querySelector('[data-testid="items-pane"]');
+const detail = document.querySelector('[data-testid="detail-pane"]');
+const openLibrary = document.querySelector('#library-open');
+const back = document.querySelector('#library-back');
+const wide = matchMedia('(min-width: 900px)');
 
-function render() {
-  document.querySelector('#sidebar').innerHTML = library;
-  drawDrawer(library);
-  const back = barButton('Library', 'sidebar', 'data-action="library"');
-  const add = barButton('Add Item unavailable', 'add', 'disabled');
-  const explanation = statusError || capability?.reason || 'Checking the credential service.';
-  document.querySelector('#primary').innerHTML = paneBar('', '<span class="drawer-trigger">' + back + '</span>', add)
-    + `<div class="admin-content"><div class="workspace-inner">
-      <h1 class="view-title">All Items</h1>
-      <section class="notice-state" aria-label="Credential access">
-        <span class="admin-icon hero-icon">${icon('lock')}</span>
-        <h2>Credential access unavailable</h2>
-        <p>${escape(explanation)}</p>
-        <button type="button" class="button button-tinted" data-action="retry">Check again</button>
-      </section>
-    </div></div>`;
-  document.querySelector('#detail').innerHTML = paneBar('')
-    + `<div class="admin-content"><div class="detail-inner">
-      <div class="admin-icon hero-icon">${icon('key')}</div>
-      <h2 class="detail-title">Keychain</h2>
-      <p class="subtext">Credential details are available after the host service authorizes access.</p>
-    </div></div>`;
-  workspace.querySelector('[data-action=library]')?.addEventListener('click', () => {
-    app.panel.open('left');
-  });
-  workspace.querySelector('[data-action=retry]')?.addEventListener('click', refresh);
+function showLibrary(open) {
+  workspace.toggleAttribute('data-library-open', open);
+  openLibrary.setAttribute('aria-expanded', String(open));
+  items.inert = open;
+  detail.inert = open;
+  (open ? back : openLibrary).focus();
 }
 
-async function refresh() {
-  try {
-    capability = await api('capabilities');
-    statusError = '';
-  } catch {
-    statusError = 'The app could not check the credential service.';
+openLibrary.hidden = back.hidden = false;
+openLibrary.addEventListener('click', () => showLibrary(true));
+back.addEventListener('click', () => showLibrary(false));
+workspace.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && workspace.hasAttribute('data-library-open')) {
+    showLibrary(false);
   }
-  render();
+});
+wide.addEventListener('change', ({ matches }) => {
+  if (matches && workspace.hasAttribute('data-library-open')) {
+    showLibrary(false);
+    library.querySelector('h2').focus();
+  }
+});
+
+const checking = document.querySelector('#checking');
+const unavailable = document.querySelector('#unavailable');
+const failed = document.querySelector('#failed');
+const reason = document.querySelector('#reason');
+const retry = document.querySelector('#retry');
+
+async function checkAvailability() {
+  if (retry.getAttribute('aria-disabled') === 'true') return;
+  const wasRetry = !retry.hidden;
+  retry.setAttribute('aria-disabled', 'true');
+  checking.hidden = false;
+  unavailable.hidden = failed.hidden = true;
+  try {
+    const response = await fetch(new URL('./api/health', import.meta.url), {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error('Health request failed');
+    const health = await response.json();
+    if (health?.status !== 'ok' || health.readiness !== 'partial' ||
+        health.credential_access !== false || typeof health.reason !== 'string' || !health.reason.trim()) {
+      throw new Error('Unsupported health response');
+    }
+    reason.textContent = health.reason;
+    unavailable.hidden = false;
+    if (wasRetry && document.activeElement === retry) unavailable.focus();
+    retry.hidden = true;
+  } catch {
+    failed.hidden = retry.hidden = false;
+  } finally {
+    checking.hidden = true;
+    retry.removeAttribute('aria-disabled');
+  }
 }
 
-render();
-refresh();
+retry.addEventListener('click', checkAvailability);
+void checkAvailability();
