@@ -1,7 +1,7 @@
 ---
 type: story
 importance: "Must have"
-status: "DRAFT"
+status: "VERIFIED"
 ---
 
 # Check Keychain availability on NeoCloud
@@ -16,6 +16,10 @@ As a person opening Keychain on a NeoCloud node, I want to know whether the node
 - At 1032 CSS pixels wide, the iPad layout follows the approved Library, All Items and detail pane placement, with the unavailable state in the detail pane. At 700–899 CSS pixels the Library can be opened from the toolbar while the other panes stay side by side. Below 700 pixels the iPhone layout starts in All Items and uses a toolbar button to enter the Library and a back button or Escape to return. Unavailable controls shown in the approved available-state reference are omitted.
 - At 402 and down to 360 CSS pixels wide, the window reflows without horizontal overflow. Light and dark follow the system preference. Active controls are at least 44 × 44 CSS pixels and operable by touch and keyboard, with accessible names, visible focus and live status feedback.
 - The release archive is reproducibly built with the published NeoCloud CLI and the pinned Fleet UIKit and contains the served assets and manifest. The deployed package works with the existing HTTP API and registry permissions.
+
+## Verification
+
+Chromium and WebKit exercised the sealed app’s availability states, both mount URLs, keyboard and touch recovery, and the three layouts in light and dark. Independent scratch-node checks confirmed both GET endpoints, absent credential routes and that the node served the archive’s bundled assets. Two builds with the pinned toolkit and published CLI produced identical source and sealed archives.
 
 ## Related
 
