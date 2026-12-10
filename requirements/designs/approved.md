@@ -12,6 +12,13 @@ The Fleet window follows the approved three-pane iPad layout and compact All Ite
 
 Fleet verification follows the [NeoCloud availability story](../stories/014-check-keychain-availability.md).
 
+These WebKit captures show the credential availability reported by the installed app on a disposable NeoCloud node at revision `daa6c041ddb5b803`.
+
+| Appearance | iPad | iPhone |
+| --- | --- | --- |
+| Light | [Three-pane view](images/keychain-fleet-ipad-light.png) | [All Items](images/keychain-fleet-iphone-light.png) |
+| Dark | [Three-pane view](images/keychain-fleet-ipad-dark.png) | [All Items](images/keychain-fleet-iphone-dark.png) |
+
 ## Original Framework7 port verification
 
 The package was deployed from its release-format archive to an isolated NeoCloud node. Chromium exercised the Framework7 9.4.0 window at 402 × 874 (3×) and 1032 × 1376 (2×), matching the original PNG dimensions.
