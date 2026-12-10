@@ -19,6 +19,7 @@ Grounded in a single read of the current app, done at the user's request, summar
 
 ## Stories
 
+- [Check Keychain availability on NeoCloud](stories/014-check-keychain-availability.md) (Fleet preview)
 - [Browse items](stories/001-browse-items.md)
 - [Browse by account](stories/002-browse-by-account.md)
 - [Find an item](stories/003-find-an-item.md)
