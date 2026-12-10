@@ -15,7 +15,7 @@
     <main class="workspace" data-testid="workspace">
       <aside id="library-pane" class="library" aria-labelledby="library-title" data-testid="library-pane">
         <div class="toolbar">
-          <button id="library-back" class="round" type="button" aria-label="Back to All Items" data-testid="library-back" hidden>
+          <button id="library-back" class="round" type="button" tabindex="0" aria-label="Back to All Items" data-testid="library-back" hidden>
             <ui-image-view image="caret-left" aria-hidden="true"></ui-image-view>
           </button>
         </div>
@@ -26,7 +26,7 @@
       </aside>
       <section class="items" aria-labelledby="items-title" data-testid="items-pane">
         <div class="toolbar">
-          <button id="library-open" class="round" type="button" aria-label="Open Library" aria-controls="library-pane" aria-expanded="false" data-testid="library-open" hidden>
+          <button id="library-open" class="round" type="button" tabindex="0" aria-label="Open Library" aria-controls="library-pane" aria-expanded="false" data-testid="library-open" hidden>
             <ui-image-view image="sidebar-simple" aria-hidden="true"></ui-image-view>
           </button>
         </div>
@@ -49,7 +49,7 @@
               <p>Check your connection to this node and try again.</p>
             </div>
           </div>
-          <button id="retry" type="button" data-testid="availability-retry" hidden>Retry</button>
+          <button id="retry" type="button" tabindex="0" data-testid="availability-retry" hidden>Retry</button>
         </div>
         <noscript><p>Enable JavaScript to check availability.</p></noscript>
       </section>
