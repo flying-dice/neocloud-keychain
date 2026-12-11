@@ -16,7 +16,7 @@ DEVICES = {
     "iPad mini": (744, 1133, 2),
     "iPad": (1032, 1376, 2),
 }
-TOOLKIT = {"app.css", "uikit.css", "uikit.js"}
+TOOLKIT = {"app.css", "app.js", "uikit.css", "uikit.js"}
 
 
 def unavailable(page):
@@ -144,7 +144,7 @@ def assert_storage_empty(page, context):
         (!navigator.serviceWorker || (await navigator.serviceWorker.getRegistrations()).length === 0)""")
 
 
-def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=None):
+def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=None, *, state=""):
     width, height, scale = DEVICES[device]
     context = browser.new_context(
         viewport={"width": width, "height": height}, device_scale_factor=scale,
@@ -160,10 +160,14 @@ def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=N
         pending = []
         page.on("pageerror", lambda error: errors.append(str(error)))
 
+        mount_path = urlsplit(mount).path
+        health_path = f"{mount_path}/api/health"
+
         def handle(route):
             request = route.request
             path = urlsplit(request.url).path
-            if request.url == mount.removesuffix(MOUNT) + HEALTH and request.method == "GET":
+            requested = request.url.split("?", 1)[0]
+            if requested == f"{mount}/api/health" and request.method == "GET":
                 health_requests.append((request.method, path))
                 if request.post_data or "authorization" in request.headers:
                     errors.append("Availability GET included a body or authorization")
@@ -172,8 +176,8 @@ def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=N
                 else:
                     pending.append(route)
             elif request.method == "GET" and (
-                request.url == mount or request.url.startswith(f"{mount}/")
-                and not path.startswith(f"{MOUNT}/api/")
+                requested == mount or requested.startswith(f"{mount}/")
+                and not path.startswith(f"{mount_path}/api/")
             ):
                 route.continue_()
             else:
@@ -182,7 +186,7 @@ def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=N
 
         def record_asset(response):
             path = urlsplit(response.url).path
-            if path != HEALTH:
+            if path != health_path:
                 assert path not in assets or assets[path].status == response.status
                 assets[path] = response
 
@@ -198,8 +202,8 @@ def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=N
 
         context.route("**/*", handle)
         page.on("response", record_asset)
-        target = f"{mount}/" if device == "iPad mini" else mount
-        with page.expect_request(lambda request: urlsplit(request.url).path == HEALTH):
+        target = (f"{mount}/" if device == "iPad mini" else mount) + state
+        with page.expect_request(lambda request: urlsplit(request.url).path == health_path):
             page.goto(target, wait_until="domcontentloaded")
         assert page.url == target
         workspace = page.get_by_test_id("workspace")
@@ -222,7 +226,7 @@ def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=N
         assert not errors, errors
         checked = set()
         for path, response in assets.items():
-            relative = "index.html" if path in (MOUNT, f"{MOUNT}/") else unquote(path.removeprefix(f"{MOUNT}/"))
+            relative = "index.html" if path in (mount_path, f"{mount_path}/") else unquote(path.removeprefix(f"{mount_path}/"))
             assert response.ok, (path, response.status)
             assert response.body() == (public_dir / relative).read_bytes(), path
             checked.add(Path(relative).name)
@@ -280,6 +284,13 @@ def main():
                 print(f"{label} passed", flush=True)
             except Exception as failure:
                 failures.append(f"{label}\n{failure}")
+        with serve(args.public_dir, MOUNT + "@preview") as preview:
+            for device in ("iPhone", "iPad mini"):
+                try:
+                    run(browser, preview, args.public_dir, device, "light", state="?pane=all%20items#library")
+                    print(f"{args.browser} {device} isolated revision mount passed", flush=True)
+                except Exception as failure:
+                    failures.append(f"{args.browser} {device} isolated revision mount\n{failure}")
         browser.close()
     if failures:
         raise AssertionError("\n\n".join(failures))

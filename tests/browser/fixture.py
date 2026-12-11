@@ -17,20 +17,20 @@ UNAVAILABLE = {
 
 
 @contextmanager
-def serve(public_dir):
+def serve(public_dir, mount=MOUNT):
     class Handler(SimpleHTTPRequestHandler):
         def translate_path(self, path):
-            return super().translate_path(path.removeprefix(MOUNT))
+            return super().translate_path(path.removeprefix(mount))
 
         def log_message(self, *_):
             pass
 
         def do_GET(self):
             path = urlsplit(self.path).path
-            if path in (MOUNT, f"{MOUNT}/"):
-                self.path = f"{MOUNT}/index.html"
+            if path in (mount, f"{mount}/"):
+                self.path = f"{mount}/index.html"
                 return super().do_GET()
-            if path.startswith(f"{MOUNT}/") and not path.startswith(f"{MOUNT}/api/"):
+            if path.startswith(f"{mount}/") and not path.startswith(f"{mount}/api/"):
                 return super().do_GET()
             self.send_error(404)
 
@@ -38,7 +38,7 @@ def serve(public_dir):
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            yield f"http://127.0.0.1:{server.server_port}{MOUNT}"
+            yield f"http://127.0.0.1:{server.server_port}{mount}"
         finally:
             server.shutdown()
             thread.join()

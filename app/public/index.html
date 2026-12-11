@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-51GGlFpQEt/w9rmphal4YwTPoSEb7nJgHc8nH5l+DSY='; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Keychain</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/apps/keychain/uikit.css">
-  <link rel="stylesheet" href="/apps/keychain/app.css">
+  <link rel="stylesheet" id="uikit-styles">
+  <link rel="stylesheet" id="app-styles">
+  <script type="module">
+    const mount = new URL(location.href);
+    if (/^\/apps\/[^/]+$/.test(mount.pathname)) mount.pathname += '/';
+    document.querySelector('#uikit-styles').href = new URL('uikit.css', mount);
+    document.querySelector('#app-styles').href = new URL('app.css', mount);
+    import(new URL('app.js', mount));
+  </script>
 </head>
 <body>
   <ui-window draws-system-chrome="false" tint-color="var(--accent)">
@@ -57,6 +64,5 @@
       <div class="ui-workspace-scrim" aria-hidden="true" data-testid="library-scrim"></div>
     </main>
   </ui-window>
-  <script src="/apps/keychain/app.js" type="module"></script>
 </body>
 </html>
