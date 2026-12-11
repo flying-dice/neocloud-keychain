@@ -8,32 +8,33 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Keychain</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/apps/keychain/uikit.css">
   <link rel="stylesheet" href="/apps/keychain/app.css">
 </head>
 <body>
   <ui-window draws-system-chrome="false" tint-color="var(--accent)">
-    <main class="workspace" data-testid="workspace">
-      <aside id="library-pane" class="library" aria-labelledby="library-title" data-testid="library-pane">
+    <main class="ui-workspace keychain-workspace" data-testid="workspace">
+      <aside id="library-pane" class="library ui-workspace-primary ui-workspace-pane" aria-labelledby="library-title" data-testid="library-pane">
         <div class="toolbar">
-          <button id="library-back" class="round" type="button" tabindex="0" aria-label="Back to All Items" data-testid="library-back" hidden>
+          <button id="library-back" class="ui-toolbar-icon ui-toolbar-icon--glass ui-workspace-primary-back ui-workspace-compact-toggle" type="button" tabindex="0" aria-label="Back to All Items" data-testid="library-back" hidden>
             <ui-image-view image="caret-left" aria-hidden="true"></ui-image-view>
           </button>
         </div>
         <h2 id="library-title" tabindex="-1">Keychain</h2>
-        <div class="library-selection">
+        <div class="library-selection ui-list-row ui-list-row--sidebar" aria-current="true">
           <ui-image-view image="key" aria-hidden="true"></ui-image-view> All Items
         </div>
       </aside>
-      <section class="items" aria-labelledby="items-title" data-testid="items-pane">
+      <section class="items ui-workspace-list ui-workspace-pane" aria-labelledby="items-title" data-testid="items-pane">
         <div class="toolbar">
-          <button id="library-open" class="round" type="button" tabindex="0" aria-label="Open Library" aria-controls="library-pane" aria-expanded="false" data-testid="library-open" hidden>
+          <button id="library-open" class="ui-toolbar-icon ui-toolbar-icon--glass ui-workspace-toggle" type="button" tabindex="0" aria-label="Open Library" aria-controls="library-pane" aria-expanded="false" data-testid="library-open" hidden>
             <ui-image-view image="sidebar-simple" aria-hidden="true"></ui-image-view>
           </button>
         </div>
         <h1 id="items-title">All Items</h1>
         <p class="items-explanation">Item access requires an authorized host credential adapter.</p>
       </section>
-      <section class="detail" aria-label="Keychain availability" data-testid="detail-pane">
+      <section class="detail ui-workspace-pane" aria-label="Keychain availability" data-testid="detail-pane">
         <div class="status-card">
           <div class="glyph">
             <ui-image-view image="key" aria-hidden="true"></ui-image-view>
@@ -53,6 +54,7 @@
         </div>
         <noscript><p>Enable JavaScript to check availability.</p></noscript>
       </section>
+      <div class="ui-workspace-scrim" aria-hidden="true" data-testid="library-scrim"></div>
     </main>
   </ui-window>
   <script src="/apps/keychain/app.js" type="module"></script>

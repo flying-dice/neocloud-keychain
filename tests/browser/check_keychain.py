@@ -16,7 +16,7 @@ DEVICES = {
     "iPad mini": (744, 1133, 2),
     "iPad": (1032, 1376, 2),
 }
-TOOLKIT = {"app.css", "uikit.js"}
+TOOLKIT = {"app.css", "uikit.css", "uikit.js"}
 
 
 def unavailable(page):

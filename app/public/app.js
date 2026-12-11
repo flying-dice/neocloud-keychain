@@ -9,7 +9,7 @@ const back = document.querySelector('#library-back');
 const wide = matchMedia('(min-width: 900px)');
 
 function showLibrary(open) {
-  workspace.toggleAttribute('data-library-open', open);
+  workspace.classList.toggle('show-primary', open);
   openLibrary.setAttribute('aria-expanded', String(open));
   items.inert = open;
   detail.inert = open;
@@ -19,13 +19,14 @@ function showLibrary(open) {
 openLibrary.hidden = back.hidden = false;
 openLibrary.addEventListener('click', () => showLibrary(true));
 back.addEventListener('click', () => showLibrary(false));
+workspace.querySelector('.ui-workspace-scrim').addEventListener('click', () => showLibrary(false));
 workspace.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && workspace.hasAttribute('data-library-open')) {
+  if (event.key === 'Escape' && workspace.classList.contains('show-primary')) {
     showLibrary(false);
   }
 });
 wide.addEventListener('change', ({ matches }) => {
-  if (matches && workspace.hasAttribute('data-library-open')) {
+  if (matches && workspace.classList.contains('show-primary')) {
     showLibrary(false);
     library.querySelector('h2').focus();
   }
