@@ -92,6 +92,25 @@ def layout(page, width):
     focus_ring(open_library)
 
 
+def responsive_focus(page, width, height):
+    opener = page.get_by_test_id("library-open")
+    back = page.get_by_test_id("library-back")
+    title = page.get_by_test_id("library-pane").get_by_role("heading", name="Keychain")
+    tablet = {"width": width, "height": height}
+    wide = {"width": 1032, "height": height}
+
+    expect(opener).to_be_focused()
+    page.set_viewport_size(wide)
+    expect(title).to_be_focused()
+    page.set_viewport_size(tablet)
+    expect(opener).to_be_focused()
+
+    page.keyboard.press("Enter")
+    expect(back).to_be_focused()
+    page.set_viewport_size(wide)
+    expect(title).to_be_focused()
+
+
 def recovery(page, finish, replies, first_reply, activate):
     opening = page.get_by_test_id("availability-opening")
     expect(opening).to_be_visible()
@@ -211,6 +230,8 @@ def run(browser, mount, public_dir, device, scheme, first_reply=None, activate=N
         if activate is None:
             unavailable(page)
             layout(page, width)
+            if device == "iPad mini" and scheme == "light" and not state:
+                responsive_focus(page, width, height)
             assert len(health_requests) == 1, health_requests
         else:
             recovery(page, finish, pending, first_reply, activate)

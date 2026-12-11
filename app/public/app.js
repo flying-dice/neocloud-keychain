@@ -1,4 +1,4 @@
-import './uikit.js';
+import { observeWorkspaceBreakpointFocus } from './uikit.js';
 
 const workspace = document.querySelector('[data-testid="workspace"]');
 const library = document.querySelector('#library-pane');
@@ -8,12 +8,12 @@ const openLibrary = document.querySelector('#library-open');
 const back = document.querySelector('#library-back');
 const wide = matchMedia('(min-width: 900px)');
 
-function showLibrary(open) {
+function showLibrary(open, moveFocus = true) {
   workspace.classList.toggle('show-primary', open);
   openLibrary.setAttribute('aria-expanded', String(open));
   items.inert = open;
   detail.inert = open;
-  (open ? back : openLibrary).focus();
+  if (moveFocus) (open ? back : openLibrary).focus();
 }
 
 openLibrary.hidden = back.hidden = false;
@@ -25,11 +25,12 @@ workspace.addEventListener('keydown', event => {
     showLibrary(false);
   }
 });
-wide.addEventListener('change', ({ matches }) => {
-  if (matches && workspace.classList.contains('show-primary')) {
-    showLibrary(false);
-    library.querySelector('h2').focus();
-  }
+observeWorkspaceBreakpointFocus(workspace, {
+  breakpoints: [wide],
+  onChange({ matches }) {
+    if (matches && workspace.classList.contains('show-primary')) showLibrary(false, false);
+  },
+  fallback: () => wide.matches ? library.querySelector('h2') : openLibrary,
 });
 
 const checking = document.querySelector('#checking');
