@@ -10,7 +10,7 @@
 </script>
 
 <ui-window draws-system-chrome="false" tint-color="light-dark(#5e53f5, #b8aefc)">
-  <main id="workspace" class="ui-workspace" class:keychain-status={app.status !== 'ready'} class:show-primary={app.libraryOpen}
+  <main id="workspace" class="ui-workspace" class:show-primary={app.libraryOpen}
     class:show-detail={app.showDetail} data-testid="workspace">
     <Library />
     <ItemList />

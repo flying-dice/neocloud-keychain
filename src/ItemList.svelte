@@ -1,6 +1,6 @@
 <script>
   import { UIButton } from '../node_modules/uikit-lit/dist/components/atoms/button.js';
-  import IconTile from './IconTile.svelte';
+  import Availability from './Availability.svelte';
   import { app, can, choose, libraryTitle, load, noResults, openSheet, search, setLibraryOpen, summary, visible } from './keychain.svelte.js';
   import { key } from './item.js';
   import { middle } from './truncate.js';
@@ -25,17 +25,19 @@
       </div>
     {/if}
   </header>
-  <header class="ui-title-bar">
+  <header class="ui-title-bar items-title-bar">
     <h1 id="items-title" class="ui-title-bar-title" tabindex="-1">{ready ? libraryTitle() : 'All Items'}</h1>
   </header>
   {#if ready && app.items}
     {#if app.items.length}
-      <p class="summary ui-list-secondary" data-testid="count">{summary()}</p>
-      <ui-search-text-field class="search" appearance="grouped" placeholder="Search items" accessibility-label="Search items"
-        clear-button-mode="whileEditing" maxlength="200" text={app.query} data-testid="search"
-        oneditingChanged={event => search(event.detail.text)}></ui-search-text-field>
+      <div class="ui-list-header">
+        <p class="ui-list-header-summary" data-testid="count">{summary()}</p>
+        <ui-search-text-field appearance="grouped" placeholder="Search items" accessibility-label="Search items"
+          clear-button-mode="whileEditing" maxlength="200" text={app.query} data-testid="search"
+          oneditingChanged={event => search(event.detail.text)}></ui-search-text-field>
+      </div>
     {/if}
-    <div class="ui-workspace-scroll items">
+    <div class="ui-workspace-scroll ui-list-stack">
       {#if app.banner}
         <p class="ui-section-footer ui-section-footer--error" role="alert" data-testid="banner">
           {app.banner}
@@ -60,7 +62,7 @@
               <button id={'item-' + id} class="ui-list-row ui-list-row--media" type="button" aria-current={!app.compact && id === app.selection}
                 aria-label={item.service + ', account ' + item.account} data-testid={'item-' + item.service + '/' + item.account}
                 onclick={() => choose(item)}>
-                <IconTile symbol="key" />
+                <ui-icon-tile image="key"></ui-icon-tile>
                 <span class="ui-list-content">
                   <span class="ui-list-title" use:middle={item.service}></span>
                   <span class="ui-list-footnote ui-list-secondary"><span use:middle={item.account}></span></span>
@@ -84,6 +86,11 @@
         <ui-content-unavailable-view layout="compact" heading-level="2" configuration="loading" text="Opening the keychain"
           role="status" data-testid="loading"></ui-content-unavailable-view>
       {/if}
+    </div>
+  {:else if app.compact}
+    <!-- Below 700 the availability status continues this pane under its heading (approved Fleet port, story 014). -->
+    <div class="ui-workspace-scroll ui-detail-stack">
+      <Availability />
     </div>
   {/if}
 </section>

@@ -2,7 +2,6 @@
   import { UIButton } from '../node_modules/uikit-lit/dist/components/atoms/button.js';
   import { UIMenu, UIMenuAction } from '../node_modules/uikit-lit/dist/foundation/menu.js';
   import Availability from './Availability.svelte';
-  import IconTile from './IconTile.svelte';
   import { app, can, copyAccount, hidePassword, libraryTitle, selected, showList, showPassword } from './keychain.svelte.js';
 
   let ready = $derived(app.status === 'ready');
@@ -26,8 +25,9 @@
   data-testid="detail-pane" inert={app.libraryOpen}>
   {#if !ready}
     <header class="ui-title-bar"></header>
-    <div class="ui-workspace-scroll detail">
-      <Availability />
+    <!-- Below 700 the status continues the All Items pane instead (ItemList). -->
+    <div class="ui-workspace-scroll ui-detail-stack">
+      {#if !app.compact}<Availability />{/if}
     </div>
   {:else}
     <header class="ui-title-bar">
@@ -43,17 +43,17 @@
         </div>
       {/if}
     </header>
-    <div class="ui-workspace-scroll detail" data-testid="detail">
+    <div class="ui-workspace-scroll ui-detail-stack" data-testid="detail">
       {#if !item}
         {#if app.items?.length}
           <ui-content-unavailable-view layout="compact" heading-level="2" image="key" text="No Item Selected"
             secondary-text="Choose an item to see its details." data-testid="detail-empty"></ui-content-unavailable-view>
         {/if}
       {:else}
-        <header class="hero">
-          <IconTile symbol="key.fill" size={24} />
-          <h2 id="detail-title" class="hero-title" tabindex="-1" data-testid="detail-title">{item.service}</h2>
-          <p class="ui-section-footer">Saved credential</p>
+        <header class="ui-inspector-header ui-inspector-header--stacked">
+          <ui-icon-tile image="key.fill" point-size="24"></ui-icon-tile>
+          <h2 id="detail-title" class="ui-inspector-header-title" tabindex="-1" data-testid="detail-title">{item.service}</h2>
+          <p class="ui-list-subtitle ui-list-secondary">Saved credential</p>
         </header>
         <section class="ui-section" aria-label="Credential">
           <ul class="ui-list ui-list--inset-grouped">
@@ -70,7 +70,7 @@
                   <ui-activity-indicator-view indicator-style="medium"></ui-activity-indicator-view><span>Asking the keychain…</span>
                 </span>
               {:else}
-                <span role="img" aria-label="Password hidden" data-testid="password-hidden">●●●●●●●●</span>
+                <span class="ui-mono" role="img" aria-label="Password hidden" data-testid="password-hidden">●●●●●●●●</span>
               {/if}
               {#if can('reveal') && reveal.state !== 'asking'}
                 <ui-button id="password-toggle" configuration={tinted()} button-size="medium" corner-style="capsule"
@@ -97,10 +97,10 @@
               </p>
             {:else}
               <div>
-                <ui-button configuration={tinted()} button-size="large" corner-style="capsule" button-role="destructive" image="trash"
-                  base-foreground-color="var(--fleet-red)" base-background-color="var(--fleet-red)"
-                  image-padding="6" title="Delete Item" data-testid="delete-item"
-                  onprimaryActionTriggered={() => { app.confirmDelete = true; }}></ui-button>
+                <button class="ui-action-button ui-action-button--large ui-action-button--danger" type="button" data-testid="delete-item"
+                  onclick={() => { app.confirmDelete = true; }}>
+                  <ui-image-view image="trash" point-size="17" tint-color="currentColor" aria-hidden="true"></ui-image-view>Delete Item
+                </button>
               </div>
             {/if}
             {#if app.removeError}

@@ -1,32 +1,35 @@
-/* What the approved Keychain card has of its own (neocloud-apps/design/2026-12-03-migration-review/14-keychain.png).
-   The accent is the window's tint-color (App.svelte); everything else is the kit's. */
+/* What the approved Keychain card has of its own (neocloud-apps/design/2026-12-03-migration-review/14-keychain.png),
+   as Kit hook values measured on the native 1032 and 402 pictures (requirements/designs/approved). The accent is the
+   window's tint-color (App.svelte); everything else is the Kit's. */
 
-/* The card's dividers: about 196 and 517 at 1032 wide. */
+/* The card's dividers: about 196 and 517 at 1032 wide. Its key tiles: 55 with 16 corners in the detail. */
 .ui-workspace {
   --ui-workspace-primary-width: clamp(184px, 19vw, 280px);
   --ui-workspace-list-width: clamp(280px, 31.1vw, 340px);
   --ui-workspace-medium-list-width: 320px;
+  --ui-inspector-tile-size: 55px;
+  --ui-inspector-tile-radius: 16px;
 }
 
-/* Sidebar: rows 12 in from the pane, Accounts 16 below All Items */
-.library { padding: 4px 12px 12px; }
+/* Sidebar: Accounts 16 below All Items, its rows 4 further in. */
 .accounts { margin-top: 16px; padding-inline: 4px 0; }
 
-/* List: 36 pt key tiles; the count, search and rows 16 in */
-.items .ui-list-icon-tile { --ui-icon-tile-size: 36px; }
-.summary { margin: -4px 16px 12px; font: var(--fleet-font-subheadline); }
-.search { display: flex; margin: 0 16px 8px; }
-.items { padding: 0 16px 24px; }
+/* List: "All Items" 5 lower than the bar under the + button; the count and search 13 apart, the first row 15 under the
+   search; 38 pt key tiles with 11 corners in 58.5 pt rows. */
+.items-title-bar { margin-block-start: 5px; }
+#items-pane {
+  --ui-list-header-gap: 13px;
+  --ui-list-header-padding: 0 16px 15px;
+  --ui-icon-tile-size: 38px;
+  --ui-icon-tile-radius: 11px;
+  --ui-list-media-row-min-height: 58.5px;
+  --ui-list-media-row-padding: 9.5px 16px 9px;
+}
 
-/* Detail: the 52 pt tile, Title 1 name and caption over the credential island and Delete Item, 20 in */
-.detail { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; padding: 4px 20px 24px; }
-.hero { display: grid; justify-items: start; gap: 8px; }
-.hero .ui-list-icon-tile { --ui-icon-tile-size: 52px; --ui-icon-tile-radius: 12px; }
-.hero-title { font: var(--fleet-font-title1); overflow-wrap: anywhere; }
-
-/* Unavailable at compact widths: the status continues the All Items pane below its heading (the Fleet availability capture). */
-@media (width < 700px) {
-  .keychain-status:not(.show-primary) { grid-template-rows: auto minmax(0, 1fr); }
-  .keychain-status:not(.show-primary) .ui-workspace-detail { display: flex; background: var(--ui-workspace-plain-surface); }
-  .keychain-status .ui-workspace-detail > .ui-title-bar { display: none; }
+/* Detail: the tile 23 under the bar, groups 22.5 apart and 22 in; the credential island's 57.5 pt rows, 14 in. */
+#detail-pane {
+  --ui-detail-stack-gap: 22.5px;
+  --ui-detail-stack-padding: 23px 22px 24px;
+  --ui-list-inset-grouped-row-min-height: 57.5px;
+  --ui-list-inset-grouped-row-padding: 10px 14px;
 }

@@ -307,6 +307,9 @@ export function start() {
       if (breakpoint === wide && wide.matches && app.libraryOpen) setLibraryOpen(false, false);
     },
     fallback(previousFocus) {
+      // The availability status moves between the detail pane and the All Items pane at 700: follow it.
+      const status = ['availability-retry', 'availability-unavailable'].includes(previousFocus.id) && element(previousFocus.id);
+      if (status) return status;
       const compactDetail = showingCompactDetail();
       if (previousFocus === element('library-open') || element('library-pane').contains(previousFocus)) {
         if (wide.matches) return element('library-title');

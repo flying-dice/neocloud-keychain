@@ -15,7 +15,7 @@
   <header class="ui-title-bar">
     <h2 id="library-title" class="ui-title-bar-title" tabindex="-1">Keychain</h2>
   </header>
-  <nav class="ui-workspace-scroll library" aria-label="Library">
+  <nav class="ui-workspace-scroll ui-sidebar-content" aria-label="Library">
     <ul class="ui-list ui-list--spaced">
       <li>
         <button class="ui-list-row ui-list-row--sidebar" type="button" aria-current={!app.compact && !app.library}

@@ -66,10 +66,14 @@ def layout(page, width):
     if width >= 700:
         expect(detail).to_be_visible()
         assert items.bounding_box()["x"] < detail.bounding_box()["x"]
+        expect(detail.get_by_test_id("availability-unavailable")).to_be_visible()
     else:
-        expect(detail).to_be_visible()
-        assert items.bounding_box()["y"] < detail.bounding_box()["y"]
-    expect(detail.get_by_test_id("availability-unavailable")).to_be_visible()
+        # The status continues the All Items pane below its heading (approved Fleet port).
+        expect(detail).to_be_hidden()
+        status = items.get_by_test_id("availability-unavailable")
+        expect(status).to_be_visible()
+        title = items.get_by_role("heading", name="All Items")
+        assert title.bounding_box()["y"] + title.bounding_box()["height"] <= status.bounding_box()["y"]
     open_library = page.get_by_test_id("library-open")
     target_size(open_library)
     open_library.tap()
