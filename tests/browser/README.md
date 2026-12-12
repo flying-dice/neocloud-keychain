@@ -2,6 +2,8 @@
 
 The browser checks exercise [NeoCloud availability](../../requirements/stories/014-check-keychain-availability.md) using the public assets extracted from the release-format archive. The test server preserves the installed mount and serves the archive bytes directly. Playwright provides the read-only health responses and checks that assets and requests stay within the mount.
 
+The approved card's journey (All Items, accounts, the item list, search, add, an item's detail, Show and Delete) is blocked on the host credential adapter (NEOC-616). `FixtureKeychain` in `fixture.py` is a provider that reports credential access and serves the card's six items, so those states are built and checked now. Its passwords are obviously fake samples, its list never carries one, and a password is returned only for the item the window asks to show. The published host never reports these capabilities.
+
 Use the published Linux NeoCloud CLI to seal the built assets, then extract and run the same suite as CI:
 
 ```sh
