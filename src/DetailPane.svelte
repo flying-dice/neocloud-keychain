@@ -51,7 +51,7 @@
         {/if}
       {:else}
         <header class="ui-inspector-header ui-inspector-header--stacked">
-          <ui-icon-tile image="key.fill" point-size="24"></ui-icon-tile>
+          <ui-icon-tile image="key.fill" point-size="32"></ui-icon-tile>
           <h2 id="detail-title" class="ui-inspector-header-title" tabindex="-1" data-testid="detail-title">{item.service}</h2>
           <p class="ui-list-subtitle ui-list-secondary">Saved credential</p>
         </header>
@@ -70,7 +70,7 @@
                   <ui-activity-indicator-view indicator-style="medium"></ui-activity-indicator-view><span>Asking the keychain…</span>
                 </span>
               {:else}
-                <span class="ui-mono" role="img" aria-label="Password hidden" data-testid="password-hidden">●●●●●●●●</span>
+                <span class="ui-masked-value" role="img" aria-label="Password hidden" data-testid="password-hidden">●●●●●●●●</span>
               {/if}
               {#if can('reveal') && reveal.state !== 'asking'}
                 <ui-button id="password-toggle" configuration={tinted()} button-size="medium" corner-style="capsule"

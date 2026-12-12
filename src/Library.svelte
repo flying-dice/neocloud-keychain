@@ -16,11 +16,11 @@
     <h2 id="library-title" class="ui-title-bar-title" tabindex="-1">Keychain</h2>
   </header>
   <nav class="ui-workspace-scroll ui-sidebar-content" aria-label="Library">
-    <ul class="ui-list ui-list--spaced">
+    <ul class="ui-list ui-list--spaced all-items">
       <li>
         <button class="ui-list-row ui-list-row--sidebar" type="button" aria-current={!app.compact && !app.library}
           data-testid="library-all-items" onclick={() => chooseLibrary('')}>
-          <span class="ui-list-media"><ui-image-view image="key.fill" point-size="17" tint-color="currentColor" aria-hidden="true"></ui-image-view></span>
+          <span class="ui-list-media"><ui-image-view image="key.fill" point-size="23" tint-color="currentColor" aria-hidden="true"></ui-image-view></span>
           <span class="ui-list-title">All Items</span>
           {#if ready}<span class="ui-list-secondary" data-testid="count-all">{items().length}</span>{/if}
           <ui-image-view class="ui-list-chevron ui-workspace-compact-accessory" image="chevron.forward" point-size="13"

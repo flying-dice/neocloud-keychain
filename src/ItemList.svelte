@@ -62,7 +62,7 @@
               <button id={'item-' + id} class="ui-list-row ui-list-row--media" type="button" aria-current={!app.compact && id === app.selection}
                 aria-label={item.service + ', account ' + item.account} data-testid={'item-' + item.service + '/' + item.account}
                 onclick={() => choose(item)}>
-                <ui-icon-tile image="key"></ui-icon-tile>
+                <ui-icon-tile image="key" point-size="22"></ui-icon-tile>
                 <span class="ui-list-content">
                   <span class="ui-list-title" use:middle={item.service}></span>
                   <span class="ui-list-footnote ui-list-secondary"><span use:middle={item.account}></span></span>

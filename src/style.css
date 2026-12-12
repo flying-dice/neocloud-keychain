@@ -2,17 +2,28 @@
    as Kit hook values measured on the native 1032 and 402 pictures (requirements/designs/approved). The accent is the
    window's tint-color (App.svelte); everything else is the Kit's. */
 
-/* The card's dividers: about 196 and 517 at 1032 wide. Its key tiles: 55 with 16 corners in the detail. */
+/* The card's dividers at 196 and 517 of its 1032 window, scaling with the window (the 13 December ruling). Its key
+   tiles: 55 with 16 corners in the detail. */
 .ui-workspace {
-  --ui-workspace-primary-width: clamp(184px, 19vw, 280px);
-  --ui-workspace-list-width: clamp(280px, 31.1vw, 340px);
+  --ui-workspace-primary-width: calc(100vw * 196 / 1032);
+  --ui-workspace-list-width: calc(100vw * 321 / 1032);
   --ui-workspace-medium-list-width: 320px;
   --ui-inspector-tile-size: 55px;
   --ui-inspector-tile-radius: 16px;
 }
 
-/* Sidebar: Accounts 16 below All Items, its rows 4 further in. */
-.accounts { margin-top: 16px; padding-inline: 4px 0; }
+/* Sidebar: All Items' wash 11 in from the pane and 14 under the title; each glyph drawn 12 into its row (its 20 pt box
+   10 in) and the title 10.5 after the glyph's ink (8 after its box); the counts in Footnote size. Accounts under All
+   Items, its rows 50 apart. */
+.ui-sidebar-content {
+  --ui-sidebar-padding: 14px 12px 12px 11px;
+  --ui-list-sidebar-row-padding: 7px 12px 7px 10px; --ui-list-sidebar-glyph-width: auto; --ui-list-sidebar-glyph-gap: 8px;
+  --ui-list-sidebar-count-font-size: 13px;
+}
+.accounts { margin-top: 18px; --ui-list-spaced-gap: 6px; }
+/* The key's column is the 14 pt it draws (its 23 pt symbol, as long as the card's 20.5 pt upright key, is drawn on the
+   diagonal), so All Items starts 10 after the key as on the card. */
+.all-items { --ui-list-sidebar-glyph-width: 14px; }
 
 /* List: "All Items" 5 lower than the bar under the + button; the count and search 13 apart, the first row 15 under the
    search; 38 pt key tiles with 11 corners in 58.5 pt rows. */
@@ -29,7 +40,7 @@
 /* Detail: the tile 23 under the bar, groups 22.5 apart and 22 in; the credential island's 57.5 pt rows, 14 in. */
 #detail-pane {
   --ui-detail-stack-gap: 22.5px;
-  --ui-detail-stack-padding: 23px 22px 24px;
+  --ui-detail-stack-padding-top: 23px;
   --ui-list-inset-grouped-row-min-height: 57.5px;
   --ui-list-inset-grouped-row-padding: 10px 14px;
 }
